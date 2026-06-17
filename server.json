@@ -1,0 +1,79 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sathvic-kollu/retro-mcp",
+  "title": "Data-grounded sprint retro",
+  "description": "Data-grounded sprint retrospectives from your Jira, GitHub, and Slack activity.",
+  "repository": {
+    "url": "https://github.com/sathvic-kollu/retro-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/sathvic-kollu/retro-mcp#readme",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "retro-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "JIRA_BASE_URL",
+          "description": "Your Jira Cloud site, e.g. https://your-company.atlassian.net. Required for a live retro.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "JIRA_EMAIL",
+          "description": "Atlassian account email the API token belongs to.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "JIRA_API_TOKEN",
+          "description": "Jira API token from id.atlassian.com. Read-only use.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "JIRA_BOARD_ID",
+          "description": "Optional board id to pin when the account has several boards.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "GITHUB_TOKEN",
+          "description": "Optional GitHub read-only token for PR review latency and reverts.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "GITHUB_REPOS",
+          "description": "Optional comma-separated owner/name repos to scope PR analysis.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "SLACK_TOKEN",
+          "description": "Optional Slack read token to scan sprint channels for blocker and incident language.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "SLACK_CHANNELS",
+          "description": "Optional comma-separated Slack channel ids to scan for the sprint window.",
+          "isRequired": false,
+          "isSecret": false
+        },
+        {
+          "name": "RETRO_DEMO_MODE",
+          "description": "Set to true to force the synthetic demo sprint even when credentials are present.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}
